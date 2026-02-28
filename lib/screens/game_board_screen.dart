@@ -8,7 +8,10 @@ class GameBoardScreen extends ConsumerWidget {
   final GameMode mode;
   final int wordLength;
   
-  const GameBoardScreen({super.key, this.mode = GameMode.daily, this.wordLength = 5});
+  final String? intent;
+  final String? roomCode;
+  
+  const GameBoardScreen({super.key, this.mode = GameMode.daily, this.wordLength = 5, this.intent, this.roomCode});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,6 +29,15 @@ class GameBoardScreen extends ConsumerWidget {
         gameState = ref.watch(classicGameProvider);
         notifier = ref.read(classicGameProvider.notifier);
       }
+    } else if (mode == GameMode.duel) {
+      gameState = ref.watch(duelGameProvider);
+      notifier = ref.read(duelGameProvider.notifier);
+      
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+         if (notifier is DuelGameNotifier) {
+            notifier.connectWithIntent(intent ?? 'random', roomCode);
+         }
+      });
     } else {
       gameState = ref.watch(dailyGameProvider);
       notifier = ref.read(dailyGameProvider.notifier);
@@ -35,7 +47,7 @@ class GameBoardScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(mode == GameMode.daily 
              ? 'Daily Wordle' 
-             : 'Classic Wordle - Level ${gameState.classicLevel}'),
+             : mode == GameMode.duel ? 'Wordle Duel' : 'Classic Wordle - Level ${gameState.classicLevel}'),
         centerTitle: true,
         actions: [
           IconButton(
@@ -45,9 +57,47 @@ class GameBoardScreen extends ConsumerWidget {
         ],
       ),
       body: SafeArea(
-        child: Column(
+        child: gameState.isMatchmaking 
+           ? Center(
+               child: Column(
+                 mainAxisAlignment: MainAxisAlignment.center,
+                 children: [
+                   const CircularProgressIndicator(color: Color(0xFF25F478)),
+                   const SizedBox(height: 24),
+                   const Text("Matchmaking...", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                   const SizedBox(height: 8),
+                   if (gameState.roomCode != null) ...[
+                     const Text("Waiting for friend to join with code:", style: TextStyle(color: Colors.white54)),
+                     const SizedBox(height: 12),
+                     Container(
+                       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                       decoration: BoxDecoration(
+                         color: Colors.black45,
+                         borderRadius: BorderRadius.circular(12),
+                         border: Border.all(color: const Color(0xFF25F478), width: 2),
+                       ),
+                       child: Text(
+                         gameState.roomCode!,
+                         style: const TextStyle(fontSize: 32, letterSpacing: 8, fontWeight: FontWeight.w900, color: Color(0xFF25F478)),
+                       ),
+                     )
+                   ] else ...[
+                     const Text("Waiting for a worthy random opponent", style: TextStyle(color: Colors.white54)),
+                   ]
+                 ],
+               )
+             )
+           : Column(
           children: [
-            const SizedBox(height: 20),
+            const SizedBox(height: 10),
+            
+            // Opponent Progress Bar
+            if (mode == GameMode.duel)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 20.0),
+                child: _buildOpponentProgress(gameState),
+              ),
+
             // Game Grid
             Expanded(
               child: Padding(
@@ -196,6 +246,51 @@ class GameBoardScreen extends ConsumerWidget {
         );
       }
     );
+  }
+
+  Widget _buildOpponentProgress(GameState state) {
+     if (state.opponentGrid.isEmpty) return const SizedBox();
+     
+     return Container(
+       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+       decoration: BoxDecoration(
+         color: const Color(0xFF1E211E),
+         borderRadius: BorderRadius.circular(16),
+       ),
+       child: Row(
+         mainAxisSize: MainAxisSize.min,
+         children: [
+           const CircleAvatar(radius: 16, backgroundColor: Colors.white24, child: Icon(Icons.person, size: 20)),
+           const SizedBox(width: 12),
+           Column(
+             mainAxisAlignment: MainAxisAlignment.center,
+             children: state.opponentGrid.map((row) {
+                // If the entire row is initial, don't show it (or show it faded)
+                bool isRowEmpty = row.every((element) => element == LetterState.initial);
+                if (isRowEmpty) return const SizedBox();
+
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 2.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: row.map((status) {
+                       return Container(
+                         width: 8,
+                         height: 8,
+                         margin: const EdgeInsets.symmetric(horizontal: 1),
+                         decoration: BoxDecoration(
+                           color: status == LetterState.initial ? Colors.grey[850] : _getColor(status, isBackground: true),
+                           borderRadius: BorderRadius.circular(1),
+                         ),
+                       );
+                    }).toList(),
+                  ),
+                );
+             }).toList(),
+           )
+         ],
+       ),
+     );
   }
 
   Color _getColor(LetterState state, {required bool isBackground}) {

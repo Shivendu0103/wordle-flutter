@@ -8,6 +8,7 @@ enum LetterState {
 enum GameMode {
   daily,
   classic,
+  duel,
 }
 
 class Letter {
@@ -42,6 +43,9 @@ class GameState {
   final int wordLength;
   final int maxGuesses;
   final int invalidGuessTriggerCount;
+  final bool isMatchmaking;
+  final List<List<LetterState>> opponentGrid;
+  final String? roomCode;
 
   const GameState({
     required this.grid,
@@ -58,6 +62,9 @@ class GameState {
     required this.wordLength,
     required this.maxGuesses,
     this.invalidGuessTriggerCount = 0,
+    this.isMatchmaking = false,
+    this.opponentGrid = const [],
+    this.roomCode,
   });
 
   factory GameState.initial(String targetWord, int coins, int streak, {GameMode mode = GameMode.daily, int classicLevel = 1, int maxGuesses = 6}) {
@@ -77,6 +84,9 @@ class GameState {
       wordLength: targetWord.length,
       maxGuesses: maxGuesses,
       invalidGuessTriggerCount: 0,
+      isMatchmaking: false,
+      opponentGrid: List.generate(maxGuesses, (_) => List.generate(targetWord.length, (_) => LetterState.initial)),
+      roomCode: null,
     );
   }
 
@@ -95,6 +105,9 @@ class GameState {
     int? wordLength,
     int? maxGuesses,
     int? invalidGuessTriggerCount,
+    bool? isMatchmaking,
+    List<List<LetterState>>? opponentGrid,
+    String? roomCode,
   }) {
     return GameState(
       grid: grid ?? this.grid,
@@ -111,6 +124,9 @@ class GameState {
       wordLength: wordLength ?? this.wordLength,
       maxGuesses: maxGuesses ?? this.maxGuesses,
       invalidGuessTriggerCount: invalidGuessTriggerCount ?? this.invalidGuessTriggerCount,
+      isMatchmaking: isMatchmaking ?? this.isMatchmaking,
+      opponentGrid: opponentGrid ?? this.opponentGrid,
+      roomCode: roomCode ?? this.roomCode,
     );
   }
 
@@ -129,6 +145,9 @@ class GameState {
         'wordLength': wordLength,
         'maxGuesses': maxGuesses,
         'invalidGuessTriggerCount': invalidGuessTriggerCount,
+        'isMatchmaking': isMatchmaking,
+        'opponentGrid': opponentGrid.map((r) => r.map((c) => c.index).toList()).toList(),
+        'roomCode': roomCode,
       };
 
   factory GameState.fromJson(Map<String, dynamic> json) {
@@ -149,6 +168,11 @@ class GameState {
       wordLength: json['wordLength'] ?? 5,
       maxGuesses: json['maxGuesses'] ?? 6,
       invalidGuessTriggerCount: json['invalidGuessTriggerCount'] ?? 0,
+      isMatchmaking: json['isMatchmaking'] ?? false,
+      opponentGrid: json['opponentGrid'] != null 
+          ? (json['opponentGrid'] as List).map((r) => (r as List).map((c) => LetterState.values[c as int]).toList()).toList()
+          : [],
+      roomCode: json['roomCode'],
     );
   }
 }

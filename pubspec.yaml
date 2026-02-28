@@ -13,6 +13,7 @@ dependencies:
   flutter_riverpod: ^3.2.1
   google_fonts: ^8.0.2
   shared_preferences: ^2.5.4
+  web_socket_channel: ^3.0.3
 
 dev_dependencies:
   flutter_test:

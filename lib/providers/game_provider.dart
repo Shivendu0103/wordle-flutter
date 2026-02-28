@@ -1,8 +1,10 @@
 import 'dart:convert';
+import 'dart:async';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/game_state.dart';
+import '../services/websocket_service.dart';
 
 import 'dart:math';
 
@@ -20,6 +22,10 @@ final classicGameProvider4 = NotifierProvider<ClassicGameNotifier, GameState>(()
 
 final classicGameProvider6 = NotifierProvider<ClassicGameNotifier, GameState>(() {
   return ClassicGameNotifier(6);
+});
+
+final duelGameProvider = NotifierProvider<DuelGameNotifier, GameState>(() {
+  return DuelGameNotifier(5);
 });
 
 abstract class BaseGameNotifier extends Notifier<GameState> {
@@ -269,5 +275,121 @@ class ClassicGameNotifier extends BaseGameNotifier {
     prefs.setInt('streak', state.streak);
     String key = wordLength == 5 ? 'classic_game_state' : 'classic_game_state_$wordLength';
     prefs.setString(key, jsonEncode(state.toJson()));
+  }
+}
+
+class DuelGameNotifier extends BaseGameNotifier {
+  StreamSubscription? _wsSubscription;
+  String? intent;
+  String? roomCode;
+
+  DuelGameNotifier(super.wordLength);
+
+  @override
+  Future<void> loadState() async {
+    // Initial load just sets basic waiting state. Actual connection happens via UI.
+    int coins = prefs.getInt('coins') ?? 0;
+    int streak = prefs.getInt('streak') ?? 0;
+    state = GameState.initial("WAITING", coins, streak, mode: GameMode.duel).copyWith(
+      isMatchmaking: true,
+    );
+    initialized = true;
+  }
+
+  void connectWithIntent(String intentVal, String? roomCodeVal) {
+    final ws = ref.read(webSocketProvider);
+
+    // If already connected with the EXACT same intent, do nothing.
+    if (ws.isConnected && this.intent == intentVal && this.roomCode == roomCodeVal) {
+        return;
+    }
+
+    // Clean up previous match
+    ws.disconnect();
+    
+    this.intent = intentVal;
+    this.roomCode = roomCodeVal;
+
+    // Reset board cleanly for new match
+    state = state.copyWith(
+      isMatchmaking: true,
+      roomCode: intentVal == 'join' ? roomCodeVal : null,
+      targetWord: "WAITING",
+      isGameOver: false,
+      isWin: false,
+      currentRow: 0,
+      currentColumn: 0,
+      grid: List.generate(state.maxGuesses, (_) => List.generate(wordLength, (_) => const Letter("", LetterState.initial))),
+      opponentGrid: List.generate(state.maxGuesses, (_) => List.generate(wordLength, (_) => LetterState.initial)),
+    );
+
+    // Connect WebSocket and pass intents
+    ws.connect(intent: intentVal, roomCode: roomCodeVal);
+
+    _wsSubscription?.cancel();
+    _wsSubscription = ws.stream?.listen((message) {
+      _handleWebSocketMessage(message);
+    });
+  }
+
+  void _handleWebSocketMessage(dynamic messageStr) {
+    try {
+      final msg = jsonDecode(messageStr as String);
+      final type = msg['type'];
+
+      if (type == 'room_created') {
+         state = state.copyWith(roomCode: msg['room_code']);
+      } else if (type == 'match_found') {
+        final target = msg['target_word'] as String;
+        state = state.copyWith(
+          targetWord: target.toLowerCase(),
+          isMatchmaking: false,
+        );
+      } else if (type == 'opponent_update') {
+        final data = msg['data'];
+        if (data['action'] == 'guess') {
+          final row = data['row'] as int;
+          final statuses = (data['result'] as List).cast<int>();
+          
+          final newOpponentGrid = List<List<LetterState>>.from(state.opponentGrid);
+          newOpponentGrid[row] = statuses.map((s) => LetterState.values[s]).toList();
+          
+          state = state.copyWith(opponentGrid: newOpponentGrid);
+        }
+      } else if (type == 'opponent_disconnected') {
+        // Handle disconnect logic (e.g., auto win)
+        state = state.copyWith(isWin: true, isGameOver: true);
+      }
+    } catch (e) {
+      print('WS Error handling message: $e');
+    }
+  }
+
+  @override
+  void submitGuess() {
+    if (!initialized || state.isGameOver || state.currentColumn < wordLength || state.isMatchmaking) return;
+
+    super.submitGuess();
+
+    // After super.submitGuess(), if the row incremented, grab the results of the exact row we just guessed.
+    // The previous row is state.currentRow - 1 because super.submitGuess() increments it.
+    if (state.currentRow > 0 && state.invalidGuessTriggerCount == 0) {
+      final lastGuessedRowIndex = state.currentRow - 1;
+      final resultRow = state.grid[lastGuessedRowIndex];
+      final statusIndexes = resultRow.map((letter) => letter.state.index).toList();
+
+      ref.read(webSocketProvider).sendJson({
+        'action': 'guess',
+        'row': lastGuessedRowIndex,
+        'result': statusIndexes,
+        'isWin': state.isWin,
+        'isGameOver': state.isGameOver,
+      });
+    }
+  }
+
+  @override
+  Future<void> saveState() async {
+    // We don't save duel state locally permanently, just relying on live match.
   }
 }

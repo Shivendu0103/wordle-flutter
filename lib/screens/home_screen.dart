@@ -200,7 +200,9 @@ class HomeScreen extends ConsumerWidget {
                 subtitle: "Ranked PvP Battles",
                 icon: Icons.sports_kabaddi,
                 iconColor: const Color(0xFFE84A89), // Pink Icon
-                onTap: () {}
+                onTap: () {
+                   _showDuelOptionsModal(context);
+                }
               ),
 
               const SizedBox(height: 24),
@@ -435,6 +437,114 @@ class HomeScreen extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+
+  void _showDuelOptionsModal(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: const Color(0xFF1E211E),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (context) => Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text(
+              "Wordle Duel",
+              style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            ElevatedButton.icon(
+              icon: const Icon(Icons.shuffle),
+              label: const Text("Find Random Match"),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF25F478),
+                foregroundColor: Colors.black,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)
+              ),
+              onPressed: () {
+                Navigator.pop(context);
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const GameBoardScreen(mode: GameMode.duel, intent: 'random')));
+              },
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton.icon(
+              icon: const Icon(Icons.add),
+              label: const Text("Create a Match"),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFE84A89),
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)
+              ),
+              onPressed: () {
+                Navigator.pop(context);
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const GameBoardScreen(mode: GameMode.duel, intent: 'create')));
+              },
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              icon: const Icon(Icons.group_add),
+              label: const Text("Join with Code"),
+              style: OutlinedButton.styleFrom(
+                side: const BorderSide(color: Colors.white54, width: 2),
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)
+              ),
+              onPressed: () {
+                Navigator.pop(context);
+                _showJoinMatchDialog(context);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showJoinMatchDialog(BuildContext context) {
+    String code = '';
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: const Color(0xFF1E211E),
+        title: const Text("Join Match", style: TextStyle(color: Colors.white)),
+        content: TextField(
+          style: const TextStyle(color: Colors.white, fontSize: 24, letterSpacing: 8, fontWeight: FontWeight.bold),
+          textAlign: TextAlign.center,
+          textCapitalization: TextCapitalization.characters,
+          maxLength: 5,
+          decoration: const InputDecoration(
+            hintText: "CODE",
+            hintStyle: TextStyle(color: Colors.white24),
+            counterText: "",
+            enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Colors.white24)),
+            focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Color(0xFF25F478))),
+          ),
+          onChanged: (val) => code = val.toUpperCase(),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("Cancel", style: TextStyle(color: Colors.white54)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF25F478), foregroundColor: Colors.black),
+            onPressed: () {
+              if (code.length == 5) {
+                Navigator.pop(context);
+                Navigator.push(context, MaterialPageRoute(builder: (_) => GameBoardScreen(mode: GameMode.duel, intent: 'join', roomCode: code)));
+              }
+            },
+            child: const Text("Join"),
+          )
+        ],
+      )
     );
   }
 }
