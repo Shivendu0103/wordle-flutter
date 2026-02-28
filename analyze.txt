@@ -1,0 +1,63 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 91.0.0 (97.0.0 available)
+  analyzer 8.4.1 (11.0.0 available)
+  characters 1.4.0 (1.4.1 available)
+  matcher 0.12.17 (0.12.19 available)
+  material_color_utilities 0.11.1 (0.13.0 available)
+  meta 1.17.0 (1.18.1 available)
+  path_provider_foundation 2.5.1 (2.6.0 available)
+  test 1.26.3 (1.30.0 available)
+  test_api 0.7.7 (0.7.10 available)
+  test_core 0.6.12 (0.6.16 available)
+Got dependencies!
+10 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing wordle...                                             
+
+warning - Unused import: 'dart:convert' - lib\models\game_state.dart:1:8 - unused_import
+warning - Unused import: 'package:flutter/material.dart' - lib\models\game_state.dart:2:8 - unused_import
+  error - The name 'DailyGameNotifier' isn't a type, so it can't be used as a type argument - lib\providers\game_provider.dart:9:44 - non_type_as_type_argument
+  error - The function 'DailyGameNotifier' isn't defined - lib\providers\game_provider.dart:10:10 - undefined_function
+  error - The name 'ClassicGameNotifier' isn't a type, so it can't be used as a type argument - lib\providers\game_provider.dart:13:46 - non_type_as_type_argument
+  error - The function 'ClassicGameNotifier' isn't defined - lib\providers\game_provider.dart:14:10 - undefined_function
+  error - Classes can't be declared inside other classes - lib\providers\game_provider.dart:173:1 - class_in_class
+  error - Expected a class member - lib\providers\game_provider.dart:173:25 - expected_class_member
+  error - Methods must have an explicit list of parameters - lib\providers\game_provider.dart:173:33 - missing_method_parameters
+warning - The declaration 'loadState' isn't referenced - lib\providers\game_provider.dart:175:16 - unused_element
+   info - Empty catch block - lib\providers\game_provider.dart:192:19 - empty_catches
+  error - Local variable 'saveState' can't be referenced before it is declared - lib\providers\game_provider.dart:197:5 - referenced_before_declaration
+  error - Classes can't be declared inside other classes - lib\providers\game_provider.dart:208:1 - class_in_class
+  error - Expected a class member - lib\providers\game_provider.dart:208:27 - expected_class_member
+  error - Methods must have an explicit list of parameters - lib\providers\game_provider.dart:208:35 - missing_method_parameters
+  error - The unnamed constructor is already defined - lib\providers\game_provider.dart:208:35 - duplicate_constructor
+warning - The declaration 'loadState' isn't referenced - lib\providers\game_provider.dart:210:16 - unused_element
+  error - Local variable '_startNewLevel' can't be referenced before it is declared - lib\providers\game_provider.dart:224:12 - referenced_before_declaration
+   info - Empty catch block - lib\providers\game_provider.dart:227:19 - empty_catches
+  error - Local variable '_startNewLevel' can't be referenced before it is declared - lib\providers\game_provider.dart:230:5 - referenced_before_declaration
+   info - The local variable '_startNewLevel' starts with an underscore - lib\providers\game_provider.dart:233:8 - no_leading_underscores_for_local_identifiers
+  error - Local variable 'saveState' can't be referenced before it is declared - lib\providers\game_provider.dart:237:6 - referenced_before_declaration
+warning - The declaration 'playNextLevel' isn't referenced - lib\providers\game_provider.dart:240:8 - unused_element
+  error - Expected to find '}' - lib\providers\game_provider.dart:252:1 - expected_token
+  error - The name 'ClassicGameNotifier' isn't defined, so it can't be used in an 'is' expression - lib\screens\game_board_screen.dart:63:44 - type_test_with_undefined_name
+  error - 'HomeScreen.build' ('Widget Function(BuildContext, InvalidType)') isn't a valid override of 'StatelessWidget.build' ('Widget Function(BuildContext)') - lib\screens\home_screen.dart:8:10 - invalid_override
+  error - Undefined class 'WidgetRef' - lib\screens\home_screen.dart:8:38 - undefined_class
+  error - Undefined name 'dailyGameProvider' - lib\screens\home_screen.dart:12:34 - undefined_identifier
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\home_screen.dart:41:38 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\home_screen.dart:42:38 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\home_screen.dart:50:45 - deprecated_member_use
+  error - Undefined name 'GoogleFonts' - lib\screens\home_screen.dart:83:34 - undefined_identifier
+  error - Undefined name 'GoogleFonts' - lib\screens\home_screen.dart:94:34 - undefined_identifier
+  error - The named parameter 'cardColor' isn't defined - lib\screens\home_screen.dart:120:15 - undefined_named_parameter
+  error - The named parameter 'onTap' isn't defined - lib\screens\home_screen.dart:121:15 - undefined_named_parameter
+  error - Invalid constant value - lib\screens\home_screen.dart:125:73 - invalid_constant
+  error - Undefined name 'GameMode' - lib\screens\home_screen.dart:125:73 - undefined_identifier
+  error - The named parameter 'cardColor' isn't defined - lib\screens\home_screen.dart:135:15 - undefined_named_parameter
+  error - The named parameter 'onTap' isn't defined - lib\screens\home_screen.dart:136:15 - undefined_named_parameter
+  error - Invalid constant value - lib\screens\home_screen.dart:140:73 - invalid_constant
+  error - Undefined name 'GameMode' - lib\screens\home_screen.dart:140:73 - undefined_identifier
+  error - The named parameter 'cardColor' isn't defined - lib\screens\home_screen.dart:150:15 - undefined_named_parameter
+  error - The named parameter 'onTap' isn't defined - lib\screens\home_screen.dart:151:15 - undefined_named_parameter
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\home_screen.dart:199:29 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\home_screen.dart:227:58 - deprecated_member_use
+

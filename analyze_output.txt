@@ -1,0 +1,61 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 91.0.0 (97.0.0 available)
+  analyzer 8.4.1 (11.0.0 available)
+  characters 1.4.0 (1.4.1 available)
+  matcher 0.12.17 (0.12.19 available)
+  material_color_utilities 0.11.1 (0.13.0 available)
+  meta 1.17.0 (1.18.1 available)
+  path_provider_foundation 2.5.1 (2.6.0 available)
+  test 1.26.3 (1.30.0 available)
+  test_api 0.7.7 (0.7.10 available)
+  test_core 0.6.12 (0.6.16 available)
+Got dependencies!
+10 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing wordle...                                             
+
+warning - Unused import: 'dart:convert' - lib\models\game_state.dart:1:8 - unused_import
+warning - Unused import: 'package:flutter/material.dart' - lib\models\game_state.dart:2:8 - unused_import
+  error - The function 'StateNotifierProvider' isn't defined - lib\providers\game_provider.dart:7:22 - undefined_function
+  error - Classes can only extend other classes - lib\providers\game_provider.dart:11:28 - extends_non_class
+  error - Too many positional arguments: 0 expected, but 1 found - lib\providers\game_provider.dart:12:26 - extra_positional_arguments
+  error - Undefined name 'state' - lib\providers\game_provider.dart:23:21 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:67:12 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:80:5 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:90:26 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:90:46 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:93:13 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:93:31 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:95:5 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:95:13 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:97:22 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:102:26 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:102:46 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:105:13 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:105:31 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:107:5 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:107:13 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:109:22 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:114:26 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:114:46 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:116:25 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:116:36 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:125:20 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:159:15 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:163:32 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:165:20 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:166:21 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:175:5 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:175:13 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:177:19 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:189:12 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:195:28 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:196:29 - undefined_identifier
+  error - Undefined name 'state' - lib\providers\game_provider.dart:197:47 - undefined_identifier
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\home_screen.dart:38:38 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\home_screen.dart:39:38 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\home_screen.dart:47:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\home_screen.dart:143:29 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\home_screen.dart:171:58 - deprecated_member_use
+

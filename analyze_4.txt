@@ -1,0 +1,26 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 91.0.0 (97.0.0 available)
+  analyzer 8.4.1 (11.0.0 available)
+  characters 1.4.0 (1.4.1 available)
+  matcher 0.12.17 (0.12.19 available)
+  material_color_utilities 0.11.1 (0.13.0 available)
+  meta 1.17.0 (1.18.1 available)
+  path_provider_foundation 2.5.1 (2.6.0 available)
+  test 1.26.3 (1.30.0 available)
+  test_api 0.7.7 (0.7.10 available)
+  test_core 0.6.12 (0.6.16 available)
+Got dependencies!
+10 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing wordle...                                             
+
+warning - Unused import: 'dart:convert' - lib\models\game_state.dart:1:8 - unused_import
+warning - Unused import: 'package:flutter/material.dart' - lib\models\game_state.dart:2:8 - unused_import
+   info - Empty catch block - lib\providers\game_provider.dart:209:19 - empty_catches
+   info - Empty catch block - lib\providers\game_provider.dart:247:19 - empty_catches
+  error - A value of type 'NotifierProvider<ClassicGameNotifier, GameState>' can't be assigned to a variable of type 'NotifierProvider<DailyGameNotifier, GameState>' - lib\screens\game_board_screen.dart:17:20 - invalid_assignment
+  error - A value of type 'NotifierProvider<ClassicGameNotifier, GameState>' can't be assigned to a variable of type 'NotifierProvider<DailyGameNotifier, GameState>' - lib\screens\game_board_screen.dart:19:20 - invalid_assignment
+  error - A value of type 'NotifierProvider<ClassicGameNotifier, GameState>' can't be assigned to a variable of type 'NotifierProvider<DailyGameNotifier, GameState>' - lib\screens\game_board_screen.dart:21:20 - invalid_assignment
+  error - The method 'playNextLevel' isn't defined for the type 'DailyGameNotifier' - lib\screens\game_board_screen.dart:76:41 - undefined_method
+
